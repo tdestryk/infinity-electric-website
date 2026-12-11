@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About &amp; Contact | Infinity Electric, Lakewood CO</title>
+<meta name="description" content="Meet Brandon Dimmick, master electrician and owner of Infinity Electric. Request an estimate for residential or commercial electrical work in the Denver area.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="logo.png" alt="Infinity Electric, LLC"></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="index.html">Home</a>
+<div class="dd"><a href="index.html#services">Services</a><div class="sub"><a href="residential.html">Residential</a><a href="commercial.html">Commercial</a></div></div>
+<a href="about-contact.html">About &amp; Contact</a>
+<a class="btn" href="tel:+10000000000">Call (000) 000-0000</a></nav>
+</div></header>
+<main>
+<section class="hero" style="padding-bottom:40px"><div class="wrap"><h1>Good work and good people go hand in hand.</h1></div></section>
+<div class="bolt" aria-hidden="true"></div>
+<section><div class="wrap about">
+<div><h2>About Infinity Electric</h2>
+<p>Infinity Electric is a family-owned electrical company. After more than 22 years in the trade, owner and master electrician Brandon Dimmick started Infinity with a simple goal: honest, reliable electrical work without the runaround.</p>
+<p>We're not a big corporate outfit, and we don't want to be. We enjoy what we do, we take pride in our work, and we treat every customer like a neighbor.</p>
+<h3>Where we work</h3>
+<p>Based in Lakewood, Colorado, serving the greater Denver metro area, including Lakewood, Denver, Arvada, Wheat Ridge, Golden, Littleton, Englewood, Aurora, Centennial and Westminster.</p>
+<p><strong>Licensed and insured.</strong> Colorado Contractor License #0100613.</p></div>
+<div class="ph"><span><!-- REPLACE with <img src="brandon.jpg" alt="Brandon Dimmick, owner and master electrician"> -->Photo of Brandon<br>coming soon</span></div>
+</div></section>
+<section id="quote" style="padding-top:0"><div class="wrap" style="max-width:720px">
+<h2>Request an estimate</h2>
+<p>Tell us about your project and we'll get back to you. Prefer to talk? Call <a href="tel:+10000000000">(000) 000-0000</a>.</p>
+<!-- REPLACE the action with your Formspree (or other form service) endpoint -->
+<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<label for="n">Name</label><input id="n" name="name" required autocomplete="name">
+<label for="p">Phone</label><input id="p" name="phone" type="tel" required autocomplete="tel">
+<label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email">
+<label for="t">Type of project</label><select id="t" name="type"><option>Residential</option><option>Commercial</option><option>Not sure</option></select>
+<label for="m">What do you need done?</label><textarea id="m" name="message" required></textarea>
+<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Send request</button>
+</form></div></section>
+</main>
+<footer><div class="wrap">
+<p><strong>Infinity Electric, LLC</strong> &middot; Licensed and insured &middot; Colorado Contractor License #0100613</p>
+<p>Based in Lakewood, CO &middot; Serving Denver and the greater metro area<br>
+<a href="tel:+10000000000">(000) 000-0000</a> &middot; <a href="mailto:info@YOURDOMAIN.com">info@YOURDOMAIN.com</a></p>
+<p>&copy; <span id="yr">2026</span> Infinity Electric, LLC</p>
+</div></footer>
+<div class="mbar"><a class="btn alt" href="tel:+10000000000">Call</a><a class="btn" href="about-contact.html#quote">Get an estimate</a></div>
+<script src="script.js" defer></script>
+</body></html>
