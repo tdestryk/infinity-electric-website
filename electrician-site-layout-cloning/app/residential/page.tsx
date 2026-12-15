@@ -24,9 +24,7 @@ export default function ResidentialPage() {
               <a className="btn" href="/about#quote">
                 Request an estimate
               </a>
-              <a className="btn alt" href="tel:+10000000000">
-                Call (000) 000-0000
-              </a>
+
             </div>
           </div>
         </section>
@@ -53,12 +51,24 @@ export default function ResidentialPage() {
                 <dd>Safe and efficient electric vehicle charger installation and setup.</dd>
               </div>
               <div>
-                <dt>Remodeling Electrical</dt>
-                <dd>Complete electrical work for kitchen, bathroom, and room renovations.</dd>
+                <dt>Lighting and Ceiling Fans</dt>
+                <dd>Lighting updates and professional ceiling fan installation.</dd>
               </div>
               <div>
-                <dt>New Construction Wiring</dt>
-                <dd>Full electrical systems for new residential construction.</dd>
+                <dt>Outlets and Switches</dt>
+                <dd>Replacement, repositioning, and troubleshooting for outlets and switches.</dd>
+              </div>
+              <div>
+                <dt>Remodels and New Construction</dt>
+                <dd>Complete electrical planning and installation for renovations and new homes.</dd>
+              </div>
+              <div>
+                <dt>Electrical Inspections</dt>
+                <dd>Electrical inspections and clear reports for existing systems and projects.</dd>
+              </div>
+              <div>
+                <dt>Electrical Maintenance</dt>
+                <dd>Practical service to keep home electrical systems in good working order.</dd>
               </div>
             </dl>
           </div>

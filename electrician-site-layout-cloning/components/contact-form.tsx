@@ -7,7 +7,7 @@ type SubmissionStatus = {
   message: string
 } | null
 
-export function ContactForm() {
+export function ContactForm({ idPrefix = 'quote' }: { idPrefix?: string }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [status, setStatus] = useState<SubmissionStatus>(null)
 
@@ -59,9 +59,9 @@ export function ContactForm() {
   return (
     <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
       <div className="absolute -left-[10000px] top-auto size-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="website">Leave this field empty</label>
+        <label htmlFor={`${idPrefix}-website`}>Leave this field empty</label>
         <input
-          id="website"
+          id={`${idPrefix}-website`}
           name="website"
           type="text"
           tabIndex={-1}
@@ -71,26 +71,26 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label className="font-semibold" htmlFor="name">
+          <label className="font-semibold" htmlFor={`${idPrefix}-name`}>
             Name <span className="text-primary">(Required)</span>
           </label>
           <input
             autoComplete="name"
             className="min-h-12 rounded-sm border border-input bg-background px-3 text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
-            id="name"
+            id={`${idPrefix}-name`}
             maxLength={120}
             name="name"
             required
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-semibold" htmlFor="phone">
+          <label className="font-semibold" htmlFor={`${idPrefix}-phone`}>
             Phone <span className="text-primary">(Required)</span>
           </label>
           <input
             autoComplete="tel"
             className="min-h-12 rounded-sm border border-input bg-background px-3 text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
-            id="phone"
+            id={`${idPrefix}-phone`}
             maxLength={40}
             name="phone"
             required
@@ -100,13 +100,13 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="font-semibold" htmlFor="email">
+        <label className="font-semibold" htmlFor={`${idPrefix}-email`}>
           Email <span className="text-primary">(Required)</span>
         </label>
         <input
           autoComplete="email"
           className="min-h-12 rounded-sm border border-input bg-background px-3 text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
-          id="email"
+          id={`${idPrefix}-email`}
           maxLength={320}
           name="email"
           required
@@ -115,12 +115,12 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="font-semibold" htmlFor="message">
+        <label className="font-semibold" htmlFor={`${idPrefix}-message`}>
           How can we help? <span className="text-primary">(Required)</span>
         </label>
         <textarea
           className="min-h-36 resize-y rounded-sm border border-input bg-background px-3 py-3 text-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
-          id="message"
+          id={`${idPrefix}-message`}
           maxLength={5000}
           name="message"
           required

@@ -102,7 +102,7 @@ section {
 }
 
 .brand img {
-  height: 54px;
+  height: 102px;
   width: auto;
 }
 
@@ -207,6 +207,21 @@ nav a:hover {
   padding: 80px 0 56px;
 }
 
+.hero-photo {
+  min-height: 520px;
+  display: grid;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.25) 100%),
+    url('/photos/electrical-work.jpg') center 35% / cover no-repeat;
+}
+
+.hero-photo h1,
+.hero-photo .lead {
+  max-width: 720px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
 .hero .lead {
   font-size: 1.2rem;
   color: var(--mu);
@@ -261,6 +276,97 @@ nav a:hover {
 
 .svc:hover {
   border-left-color: var(--g);
+}
+
+.featured-services {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-card {
+  min-height: 280px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px 24px;
+  color: var(--tx) !important;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--g);
+}
+
+.service-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  place-items: center;
+  border: 2px solid var(--p);
+  border-radius: 50%;
+  color: var(--g);
+  font-weight: 800;
+}
+
+.service-card h3 {
+  min-height: 2.16em;
+}
+
+.card-link {
+  color: var(--g);
+  font-weight: 700;
+}
+
+.faq-section {
+  background: #f3eefc;
+  color: #14101d;
+}
+
+.faq-section h2 {
+  max-width: 680px;
+}
+
+.faq-list {
+  max-width: 760px;
+}
+
+.faq-list details {
+  border-bottom: 1px solid #c8bfd8;
+}
+
+.faq-list summary {
+  position: relative;
+  cursor: pointer;
+  padding: 18px 48px 18px 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8b00ff;
+  font-size: 1.5rem;
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list details p {
+  margin: 0;
+  padding: 0 48px 18px 0;
 }
 
 .why {
@@ -332,16 +438,21 @@ dd {
   }
 }
 
-.ph {
+.ph,
+.about-photo {
   aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.about-photo {
+  position: relative;
+  border: 1px solid var(--line);
   background: var(--panel);
-  border: 2px dashed var(--p);
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  color: var(--mu);
-  text-align: center;
-  padding: 20px;
+}
+
+.about-photo img {
+  object-fit: cover;
 }
 
 /* form */
@@ -418,6 +529,14 @@ footer strong {
 }
 
 @media (max-width: 800px) {
+  .featured-services {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 0;
+  }
+
   section {
     padding: 48px 0;
   }

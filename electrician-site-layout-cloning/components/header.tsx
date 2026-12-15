@@ -15,7 +15,7 @@ export function Header() {
     <header className="top">
       <div className="wrap">
         <Link href="/" className="brand">
-          <Image src="/logo.png" alt="Infinity Electric, LLC" width={54} height={54} />
+          <Image src="/logo.png" alt="Infinity Electric, LLC" width={700} height={418} />
         </Link>
         <button
           className="menu"
@@ -35,8 +35,8 @@ export function Header() {
             </div>
           </div>
           <Link href="/about">About & Contact</Link>
-          <a className="btn" href="tel:+10000000000">
-            Call (000) 000-0000
+          <a className="btn" href="/about#quote">
+            Request an estimate
           </a>
         </nav>
       </div>

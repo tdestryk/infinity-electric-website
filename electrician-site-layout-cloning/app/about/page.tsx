@@ -1,6 +1,7 @@
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ContactForm } from '@/components/contact-form'
+import Image from 'next/image'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -30,30 +31,35 @@ export default function AboutPage() {
               <div>
                 <h2>Who we are</h2>
                 <p>
-                  Infinity Electric has been serving residential and commercial clients throughout
-                  the Denver metro area for over 22 years. We're not a franchise or a corporate
-                  chain—we're neighbors helping neighbors with their electrical needs.
+                  Infinity Electric, LLC is a family-owned electrical company built around good
+                  work and good people. With over 22 years of experience, Brandon Dimmick started
+                  the company with a simple goal: provide honest, reliable electrical work without
+                  making it complicated.
                 </p>
                 <p>
-                  Our team is led by a master electrician with decades of hands-on experience. We
-                  take pride in clear communication, reliable service, and quality workmanship. When
-                  you call us, you get honest advice and professional results.
+                  Brandon leads the work as the Business Owner and Master Electrician. We enjoy what
+                  we do, take pride in our work, and treat every customer like a neighbor. Whether
+                  it is a repair or a larger project, you can expect clear communication and
+                  dependable workmanship.
                 </p>
                 <h3>Why work with us?</h3>
                 <ul>
-                  <li>Licensed and insured (Colorado Contractor License #0100613)</li>
-                  <li>22+ years of local experience</li>
+                  <li>Licensed and insured</li>
+                  <li>Colorado Contractor License #0100613</li>
+                  <li>Over 22 years of experience</li>
                   <li>Family-owned and operated</li>
-                  <li>Master electrician on staff</li>
+                  <li>Business Owner &amp; Master Electrician: Brandon Dimmick</li>
                   <li>Clear, upfront communication</li>
                   <li>Reliable, quality workmanship</li>
                 </ul>
               </div>
-              <div className="ph">
-                <div>
-                  <p style={{ fontWeight: 700 }}>Photo of team or project</p>
-                  <p style={{ fontSize: '0.9rem' }}>Coming soon</p>
-                </div>
+              <div className="about-photo">
+                <Image
+                  src="/photos/commercial-electric.jpg"
+                  alt="Commercial electrical project planning"
+                  fill
+                  sizes="(max-width: 800px) 100vw, 35vw"
+                />
               </div>
             </div>
           </div>
@@ -66,18 +72,6 @@ export default function AboutPage() {
               Have questions? Want to schedule a service? Need an estimate? We're here to help.
             </p>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', marginTop: '28px' }}>
-              <div>
-                <h3 style={{ marginBottom: '8px' }}>Call us</h3>
-                <a href="tel:+10000000000" style={{ color: '#000', fontWeight: 700 }}>
-                  (000) 000-0000
-                </a>
-              </div>
-              <div>
-                <h3 style={{ marginBottom: '8px' }}>Email us</h3>
-                <a href="mailto:info@YOURDOMAIN.com" style={{ color: '#000', fontWeight: 700 }}>
-                  info@YOURDOMAIN.com
-                </a>
-              </div>
               <div>
                 <h3 style={{ marginBottom: '8px' }}>Serving</h3>
                 <p style={{ margin: 0, color: '#000' }}>Denver metro area, Colorado</p>

@@ -14,7 +14,7 @@ export function WhyChooseUs() {
           </div>
           <div>
             <h3>Quality work</h3>
-            <p>Done right the first time, by a master electrician.</p>
+            <p>Work led by Brandon Dimmick, Master Electrician and the owner.</p>
           </div>
           <div>
             <h3>No runaround</h3>
