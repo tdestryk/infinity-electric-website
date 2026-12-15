@@ -1,0 +1,151 @@
+{
+  "project": "Infinity Electric",
+  "documentType": "reference-homepage-content-and-interaction-inventory",
+  "status": "specification-only; no application implementation",
+  "reference": {
+    "recording": "Screen Recording 2026-12-10 at 9.47.22 PM.mov",
+    "recordingDurationSecondsApprox": 6,
+    "recordingVisible": ["desktop navigation", "hero banner", "service-area dropdown", "beginning of introduction section", "lead form portion", "four featured service cards"],
+    "liveReferenceUrl": "https://summitelectricalsolutions.com/",
+    "liveHomepageInspectedForFullPageInventory": true
+  },
+  "transferRule": "Copy layout and interaction patterns only. Do not transfer Summit Electrical Solutions brand assets, company facts, copy, reviews, phone, email, address, metrics, social links, legal text, or claims as Infinity Electric data.",
+  "pageOrder": [
+    "global-header",
+    "hero",
+    "expert-installation-introduction",
+    "why-choose-us-and-contact-form",
+    "featured-services",
+    "contact-prompt",
+    "service-area-and-proof",
+    "faq-and-reviews",
+    "bottom-conversion-and-contact-form",
+    "footer"
+  ],
+  "navigation": {
+    "headerPattern": "logo left; centered desktop navigation; click-to-call phone action on right; remains visible during captured scrolling",
+    "items": [
+      {"label": "Home", "kind": "link"},
+      {"label": "Services", "kind": "dropdown", "referenceChildren": ["Emergency Service", "Residential", "Commercial", "Ceiling Fans", "Electrical Inspections", "Electric Panel Upgrade", "Generators", "Hot Tub & Pool Wiring", "LED Lighting", "Smart Home Devices", "Smoke & Carbon Detectors", "Surge Protection", "EV Charger Installation", "Light Switches", "Circuit Breakers", "Outlets"]},
+      {"label": "Service Area", "kind": "dropdown", "referenceChildren": ["Gillette", "Hulett", "Moorcroft", "Newcastle", "Pine Haven", "Sundance", "Upton", "Wright"]},
+      {"label": "About", "kind": "dropdown", "referenceChildren": ["About Us", "Blog"]},
+      {"label": "Contact", "kind": "dropdown", "referenceChildren": ["Contact Us", "Financing"]}
+    ],
+    "implementationNotes": ["Replace reference locations with Infinity Electric's verified service territory.", "Create only destinations the company intends to support.", "Dropdowns and mobile navigation must be keyboard accessible.", "Use Infinity Electric's verified phone number in a tel link."]
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "layout": "full-width photographic background with dark overlay, left aligned white copy and blue CTA",
+      "contentRoles": ["small uppercase company name", "primary headline with service/location proposition", "Contact Us CTA"],
+      "assetNeeds": ["Infinity Electric logo", "licensed photo for hero"]
+    },
+    {
+      "id": "expert-installation-introduction",
+      "layout": "two columns: electrician image and headline/body/CTA",
+      "contentRoles": ["installation and repair headline", "two short trust/service paragraphs", "About Us CTA"],
+      "assetNeeds": ["approved electrician/workplace image"]
+    },
+    {
+      "id": "why-choose-us-and-contact-form",
+      "layout": "trust content paired with lead form",
+      "contentRoles": ["why choose us heading", "two paragraphs about experience, service, reliability", "About Us CTA", "required Name, Phone, Email, message fields", "optional distinct SMS consent checkbox and disclosure", "Privacy Policy link", "Submit button"],
+      "important": "Every credential, experience statement, emergency claim, financing claim, and pricing promise must be verified. The SMS opt-in must not be pre-checked or bundled with general submission."
+    },
+    {
+      "id": "featured-services",
+      "layout": "pale neutral background, centered uppercase section heading, four white cards in desktop row",
+      "cards": [
+        {"title": "Residential Wiring", "descriptionRole": "home electrical work and code-compliant installation", "iconRole": "home"},
+        {"title": "Commercial Projects", "descriptionRole": "electrical solutions for businesses", "iconRole": "buildings"},
+        {"title": "Rural Electrical", "descriptionRole": "electrical work for rural communities", "iconRole": "sprout"},
+        {"title": "Backup Generators", "descriptionRole": "generator installation and outage resilience", "iconRole": "generator/power"}
+      ],
+      "interaction": "Cards appear clickable; decide whether Infinity Electric links each to a detail page or contact action."
+    },
+    {
+      "id": "contact-prompt",
+      "layout": "short CTA band",
+      "contentRoles": ["electrical questions heading", "Contact Us CTA"]
+    },
+    {
+      "id": "service-area-and-proof",
+      "layout": "service region heading, map/visual, two proof metrics",
+      "contentRoles": ["verified service territory", "completed projects count", "satisfied customer count"],
+      "important": "The inspected accessibility view did not reveal metric values. Omit until Infinity Electric verifies values; use accurate geographic data only."
+    },
+    {
+      "id": "faq-and-reviews",
+      "layout": "expandable FAQ beside/near Google-style rating and review carousel",
+      "referenceFaqTopics": ["Estimates", "Large service area", "We offer financing", "We offer emergency services", "35+ years combined experience"],
+      "referenceEstimateAnswer": "Let us know if you have a project you’d like us to take a look at and we’d be more than happy to give an estimate.",
+      "reviewModuleElements": ["rating label", "five-star display", "review count", "Google mark", "review author and optional profile photo", "review text", "Previous review button", "Next review button"],
+      "important": "Use Infinity Electric-approved current reviews and rating/count, or omit. Do not reuse reference reviews, names, photos, star rating, count, or claims. FAQ content must be newly verified."
+    },
+    {
+      "id": "bottom-conversion-and-contact-form",
+      "layout": "two columns: headline and two service benefits; second contact form",
+      "contentRoles": ["When you need a pro call [company] heading", "brief invitation", "dependable service benefit", "reliable scheduling benefit", "same fields/consent/submit flow as first form"],
+      "important": "Avoid guarantees about punctuality or price unless approved and supportable."
+    },
+    {
+      "id": "footer",
+      "layout": "company CTA and logo, contact columns, legal links, copyright, social links",
+      "contentRoles": ["Work with us today", "phone", "email", "public address/directions", "privacy policy", "terms", "cookie policy", "copyright", "social links"],
+      "important": "All contact details, legal destinations, social links, identity, and attribution must be Infinity Electric's actual details."
+    }
+  ],
+  "globalInteractions": [
+    "click-to-call link in header and footer",
+    "working dropdown navigation and mobile menu",
+    "hero and section CTAs lead to a real contact route/action",
+    "two accessible contact forms with validation and success/error feedback",
+    "separate optional SMS marketing consent with company-approved disclosure",
+    "keyboard-operable expandable FAQ rows",
+    "review carousel with accessible previous/next controls when real approved reviews exist",
+    "valid mailto, map/directions, privacy, terms, cookie, and social destinations"
+  ],
+  "brandIdentity": {
+    "logo": {
+      "fileName": "WW Logo Colored.png",
+      "sourceUrl": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WW%20Logo%20Colored-xocjeCiSdEDfb4BX9kOTbQSj9PIgYG.png",
+      "description": "Ornamental vintage-style Infinity Electric wordmark in vivid electric purple with a lime-green lightning bolt, outlined on black.",
+      "usage": "Use the supplied source URL for the image. Preserve its colors and proportions; ensure it remains legible at the rendered size."
+    },
+    "palette": {
+      "primaryElectricPurple": "#8B00E8",
+      "secondaryLime": "#8CF000",
+      "nearBlack": "#080808",
+      "white": "#FFFFFF",
+      "coolLightGray": "#F2F2F5",
+      "note": "Approximate colors sampled visually from the supplied logo; refine against the original image during implementation. Use only this 5-color palette unless the owner approves additions."
+    }
+  },
+  "designTokensToDecide": {
+    "referenceVisualCharacter": "local electrical contractor layout and interactions, restyled with Infinity Electric's bold vintage purple-and-lime identity; near-black surfaces balanced with white and cool light-gray neutrals",
+    "InfinityBrandColors": "logo supplied; use electric purple #8B00E8, lime #8CF000, near-black #080808, white #FFFFFF, and cool light gray #F2F2F5",
+    "Typography": "maximum two font families; condensed/heavy display role paired with a clear sans-serif body role",
+    "Responsive": "desktop horizontal nav and 4-card row; mobile collapsed nav, stacked split sections, one-column service cards; no horizontal overflow"
+  },
+  "ownerInputsRequired": [
+    "official company name and approved logo",
+    "brand colors and approved photography",
+    "main service city/state and exact service locations",
+    "public phone, monitored email, and address if public",
+    "real service catalog and preferred featured services",
+    "verified licenses, insurance, experience, emergency availability, financing, guarantees, and other factual claims",
+    "approved customer reviews and current rating/count source",
+    "contact form delivery destination/workflow",
+    "company privacy/terms/cookie policies and SMS compliance text if applicable",
+    "routes to create (about, blog, service detail, financing, contact) and live social profiles"
+  ],
+  "accessibilityAndTrust": [
+    "semantic landmarks and ordered headings",
+    "descriptive alt text for meaningful imagery",
+    "labels and server-side validation for forms",
+    "visible keyboard focus and keyboard-operable menu, FAQ, and carousel",
+    "adequate text contrast and reduced-motion support",
+    "no false customer/review/metrics/business claims",
+    "do not treat SMS marketing consent as required for a general inquiry"
+  ]
+}
