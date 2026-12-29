@@ -96,9 +96,8 @@ export default function AboutPage() {
           <div className="wrap">
             <h2>Contact form privacy notice</h2>
             <p>
-              The contact form stores your name, phone number, email address, message, and optional
-              text-message consent with your inquiry. Submitting the form does not send an automatic
-              email or text notification.
+              The contact form emails your name, phone number, email address, and message to us
+              through Resend so we can follow up about your request.
             </p>
           </div>
         </section>

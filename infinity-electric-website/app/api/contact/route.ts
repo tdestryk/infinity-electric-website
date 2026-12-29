@@ -1,7 +1,5 @@
-import { randomUUID } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
-import { getDatabase } from '@/lib/db'
-import { contactSubmissions } from '@/lib/db/schema'
+import { Resend } from 'resend'
 
 export const runtime = 'nodejs'
 
@@ -48,14 +46,18 @@ function getCleanString(value: unknown, maximumLength: number) {
 
 function isSameOrigin(request: NextRequest) {
   const origin = request.headers.get('origin')
-  if (!origin) return true
+  if (!origin || !/^https?:\/\/[^/?#\\\s]+$/i.test(origin)) return false
 
   const forwardedHost = request.headers.get('x-forwarded-host')
-  const requestHost = forwardedHost?.split(',')[0]?.trim() || request.headers.get('host')
+  const requestHost = forwardedHost === null
+    ? request.headers.get('host')
+    : forwardedHost.split(',')[0]?.trim()
   if (!requestHost) return false
 
   try {
-    return new URL(origin).host.toLowerCase() === requestHost.toLowerCase()
+    const parsedOrigin = new URL(origin)
+    return !parsedOrigin.username && !parsedOrigin.password &&
+      parsedOrigin.host.toLowerCase() === requestHost.toLowerCase()
   } catch {
     return false
   }
@@ -102,8 +104,6 @@ export async function POST(request: NextRequest) {
   const phone = getCleanString(values.phone, 40)
   const email = getCleanString(values.email, 320)?.toLowerCase() ?? null
   const message = getCleanString(values.message, 5000)
-  const smsConsent = values.smsConsent === true
-  const smsConsentTextVersion = smsConsent ? 'service-sms-v1' : null
   const phoneDigits = phone?.replace(/\D/g, '') ?? ''
 
   if (
@@ -122,21 +122,37 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  const apiKey = process.env.RESEND_API_KEY
+  const from = process.env.CONTACT_FROM_EMAIL
+  const to = process.env.CONTACT_TO_EMAIL
+  if (!apiKey || !from || !to) {
+    return NextResponse.json(
+      { error: 'We could not send your request right now. Please try again later.' },
+      { status: 503 },
+    )
+  }
+
   try {
-    await getDatabase().insert(contactSubmissions).values({
-      id: randomUUID(),
-      name,
-      phone,
-      email,
-      message,
-      smsConsent,
-      smsConsentTextVersion,
+    const resend = new Resend(apiKey)
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      replyTo: email,
+      subject: `New contact request from ${name}`,
+      text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`,
     })
+
+    if (error) {
+      return NextResponse.json(
+        { error: 'We could not send your request right now. Please try again later.' },
+        { status: 503 },
+      )
+    }
 
     return NextResponse.json({ success: true }, { status: 201 })
   } catch {
     return NextResponse.json(
-      { error: 'We could not save your request right now. Please try again later.' },
+      { error: 'We could not send your request right now. Please try again later.' },
       { status: 503 },
     )
   }

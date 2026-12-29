@@ -28,20 +28,19 @@ export function ContactForm({ idPrefix = 'quote' }: { idPrefix?: string }) {
           phone: values.get('phone'),
           email: values.get('email'),
           message: values.get('message'),
-          smsConsent: values.get('smsConsent') === 'on',
           website: values.get('website'),
         }),
       })
       const result = (await response.json()) as { error?: string }
 
       if (!response.ok) {
-        throw new Error(result.error ?? 'We could not save your request. Please try again.')
+        throw new Error(result.error ?? 'We could not send your request. Please try again.')
       }
 
       form.reset()
       setStatus({
         kind: 'success',
-        message: 'Your request has been saved. Automatic email and text alerts are not configured, so the business will not receive an instant notification.',
+        message: 'Thanks! We received your request and will follow up soon.',
       })
     } catch (error) {
       setStatus({
@@ -127,20 +126,6 @@ export function ContactForm({ idPrefix = 'quote' }: { idPrefix?: string }) {
           rows={5}
         />
       </div>
-
-      <fieldset className="flex flex-col gap-3 border-0 p-0">
-        <legend className="font-semibold">Optional text-message consent</legend>
-        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-foreground/90">
-          <input
-            className="mt-1 size-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            name="smsConsent"
-            type="checkbox"
-          />
-          <span>
-            I agree to receive customer-care text messages about this inquiry at the number provided. Consent is optional and is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out or HELP for help. This form records your choice but does not send text messages or enroll you in marketing texts.
-          </span>
-        </label>
-      </fieldset>
 
       <p className="text-sm leading-relaxed text-foreground/75">
         Read our{' '}
